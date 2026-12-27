@@ -1,7 +1,7 @@
 <#
 Refresh sounds/ from a FilterBlade filter, then build the zip players download.
 
-  .\build.ps1 "$HOME\Downloads\1 - League Starter.zip"
+  .\build.ps1 "$HOME\Downloads\Monkey - Campaign.zip"
 
 Takes the zip FilterBlade gives you, or a .filter file. Copies only the sounds
 the filter uses, never anything else from the game folder.
@@ -47,6 +47,6 @@ Get-ChildItem -LiteralPath $sounds -Filter *.mp3 | Where-Object { $names -notcon
     ForEach-Object { Write-Host "Removed $($_.Name)"; Remove-Item -LiteralPath $_.FullName }
 foreach ($name in $names) { Copy-Item -LiteralPath (Join-Path $SoundsFrom $name) -Destination $sounds -Force }
 
-$zip = Join-Path $dist 'league-starter-sounds.zip'
+$zip = Join-Path $dist 'poe-sounds.zip'
 Compress-Archive -LiteralPath @($names | ForEach-Object { Join-Path $sounds $_ }) -DestinationPath $zip -Force
 Write-Host "$($names.Count) sounds -> $zip"
